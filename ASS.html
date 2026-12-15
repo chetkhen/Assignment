@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Information</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        .action-icons {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .action-btn {
+            border: none;
+            background: transparent;
+            padding: 6px 8px;
+            border-radius: 8px;
+            font-size: 1.05rem;
+            line-height: 1;
+            cursor: pointer;
+            transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .action-view {
+            color: #0d6efd;
+        }
+        .action-view:hover {
+            background-color: rgba(13, 110, 253, 0.12);
+            color: #0a58ca;
+        }
+
+        .action-edit {
+            color: #d97706;
+        }
+        .action-edit:hover {
+            background-color: rgba(217, 119, 6, 0.14);
+            color: #ad530e;
+        }
+
+        .action-delete {
+            color: #dc3545;
+        }
+        .action-delete:hover {
+            background-color: rgba(220, 53, 69, 0.13);
+            color: #bc2c3b;
+        }
+    </style>
+</head>
+<body class="w-100 min-vh-100 py-4">
+    <h1 class="text-center">Student information</h1>
+    <div class="w-50 h-auto mx-auto bg-info-subtle p-3 rounded">
+        <div class="mt-2">
+            <label for="student-id" class="form-label fs-5 m-2 fw-medium">Student ID</label>
+            <input type="text" class="form-control mt-2 py-2 px-2" id="student-id" placeholder="Input student ID">
+        </div>
+        <div class="mt-2">
+            <label for="first-name" class="form-label fs-5 m-2 fw-medium">First name</label>
+            <input type="text" class="form-control mt-2 py-2 px-2" id="first-name" placeholder="input your first name">
+        </div>
+        <div class="mt-2">
+            <label for="last-name" class="form-label fs-5 m-2 fw-medium">Last name</label>
+            <input type="text" class="form-control mt-2 py-2 px-2" id="last-name" placeholder="input your last name">
+        </div>
+        <div class="mt-2">
+            <label for="Sex" class="form-label fs-5 m-2 fw-medium">Sex</label>
+            <select id="Sex" class="form-control mt-2 form-select">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </select>
+        </div>
+        <div class="mt-2">
+            <label for="Country" class="form-label fs-5 m-2 fw-medium">Live in country</label>
+            <select id="Country" class="form-control mt-2 form-select">
+                <option value="cambodia">cambodia</option>
+                <option value="korea">korea</option>
+                <option value="japan">japan</option>
+                <option value="US">US</option>
+            </select>
+        </div>
+        <div class="mt-2">
+            <label for="Score" class="form-label fs-5 m-2 fw-medium">Score</label>
+            <input type="text" class="form-control mt-2 py-2 px-2" id="Score" placeholder="Students score">
+        </div>
+        <div class="mt-3 m-2 d-flex gap-3">
+            <button type="button" onclick="Add()" class="btn btn-primary">Add</button>
+            <button type="button" onclick="View()" class="btn btn-primary">View</button>
+            <button type="button" onclick="Search()" class="btn btn-primary">Search</button>
+        </div>
+    </div>
+
+    <table id="show-information" class="table w-75 mx-auto mt-4 table-primary table-bordered align-middle">
+        <thead>
+            <tr>
+                <th>Student ID</th>
+                <th>First name</th>
+                <th>Last name</th>
+                <th>Sex</th>
+                <th>Country</th>
+                <th>Score</th>
+                <th class="text-center">Action</th>
+            </tr>
+        </thead>
+        <tbody id="student-tbody"></tbody>
+    </table>
+
+    <script src="./ASS.js"></script>
+</body>
+</html>
